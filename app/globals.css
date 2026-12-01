@@ -3,14 +3,29 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* ASCII sky tokens, also read at runtime by the WebGL scene. */
+  --color-sky-top: var(--sky-top);
+  --color-sky-bottom: var(--sky-bottom);
+  --color-cloud: var(--cloud);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+:root {
+  --sky-top: #1456c8;
+  --sky-bottom: #5d9cf2;
+  --cloud: #f1f1f1;
+  --stars: 0;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1F1E1C;
+    --background: #1f1e1c;
     --foreground: #e1e1e1;
+    --sky-top: #030a24;
+    --sky-bottom: #1b4fb0;
+    --cloud: #f1f1f1;
+    --stars: 1;
   }
 }
 

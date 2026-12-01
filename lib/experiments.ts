@@ -65,6 +65,15 @@ export const experiments: Experiment[] = [
     date: "2026-08-30",
     thumbnail:"/ascii-sphere.png"
     },
+  {
+    slug: "ascii-sky",
+    title: "ASCII Sky",
+    description: "Procedural ASCII clouds drifting across a dithered sky.",
+    category: "shader",
+    tech: ["Three.js", "GLSL", "ASCII", "Noise"],
+    date: "2026-12-01",
+    thumbnail: "/ascii-sky-thumbnail.png",
+  },
   ];
 
 export function getExperiment(slug: string) {

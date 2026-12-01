@@ -28,5 +28,9 @@ export const experimentComponents: Record<string, ComponentType> = {
     () => import('@/components/experiments/ascii-sphere/AsciiSphere'),
     {ssr:false}
   ),
+  "ascii-sky": dynamic(
+    () => import("@/components/experiments/ascii-sky/AsciiSkyDemo"),
+    { ssr: false }
+  ),
 
 };
