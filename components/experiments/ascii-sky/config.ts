@@ -1,6 +1,12 @@
 /** Maximum number of clouds the shaders can hold. The public schema caps cloudCount at 8. */
 export const MAX_CLOUDS = 10;
 
+/**
+ * Minimum width used to size clouds. Without this, cloud scale follows the
+ * viewport width and phones get tiny, sparse clouds compared to desktop.
+ */
+export const CLOUD_SIZE_BASIS_MIN = 900;
+
 export type AsciiSkyPreset = "day" | "night" | "dusk" | "mono";
 
 export type AsciiSkyPalette = {

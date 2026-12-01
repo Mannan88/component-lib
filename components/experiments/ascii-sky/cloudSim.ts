@@ -1,5 +1,9 @@
 import type * as THREE from "three";
-import { type AsciiSkyConfig, MAX_CLOUDS } from "./config";
+import {
+  type AsciiSkyConfig,
+  CLOUD_SIZE_BASIS_MIN,
+  MAX_CLOUDS,
+} from "./config";
 
 type Cloud = {
   x: number;
@@ -29,6 +33,8 @@ export class CloudSim {
   power = 0;
   width = 1;
   height = 2;
+  /** Width used for cloud size/speed; never drops below CLOUD_SIZE_BASIS_MIN. */
+  basis = CLOUD_SIZE_BASIS_MIN;
   /** Multiplies drift speed. Lowered for reduced-motion users. */
   motion = 1;
   /** Set when seed data changes, so the static uniforms are not re-uploaded every frame. */
@@ -66,20 +72,28 @@ export class CloudSim {
 
   resize(w: number, h: number) {
     if (this.clouds.length) {
+      // Positions follow the real viewport; size follows the floored basis.
       const kx = w / this.width;
       const ky = h / this.height;
       this.clouds.forEach((c) => {
         c.x *= kx;
         c.y *= ky;
-        c.scale *= kx;
-        c.speed *= kx;
       });
     }
     this.width = w;
     this.height = h;
+    this.basis = Math.max(w, CLOUD_SIZE_BASIS_MIN);
     this.seedsDirty = true;
-    if (!this.clouds.length && this.config.clouds.count > 0) {
-      this.grow(Math.min(this.config.clouds.count, MAX_CLOUDS), true);
+
+    const cfg = this.config.clouds;
+    this.clouds.forEach((c) => {
+      c.scale =
+        (lerp(cfg.minWidth, cfg.maxWidth, c.depth) * this.basis) /
+        WIDTH_IN_SCALES;
+    });
+
+    if (!this.clouds.length && cfg.count > 0) {
+      this.grow(Math.min(cfg.count, MAX_CLOUDS), true);
     }
   }
 
@@ -88,8 +102,8 @@ export class CloudSim {
     const { width: W, height: H } = this;
     c.depth = rand(0, 1);
     const frac = lerp(cfg.minWidth, cfg.maxWidth, c.depth);
-    c.scale = (frac * W) / WIDTH_IN_SCALES;
-    c.speed = lerp(cfg.minSpeed, cfg.maxSpeed, c.depth) * (W / 1440);
+    c.scale = (frac * this.basis) / WIDTH_IN_SCALES;
+    c.speed = lerp(cfg.minSpeed, cfg.maxSpeed, c.depth) * (this.basis / 1440);
     c.y = lerp(cfg.minY, cfg.maxY, Math.random()) * H;
     c.aspect = rand(cfg.minAspect, cfg.maxAspect);
     c.opacity = lerp(cfg.farOpacity, 1, c.depth);
@@ -148,7 +162,7 @@ export class CloudSim {
           this.config.clouds.maxSpeed,
           c.depth,
         ) *
-        (this.width / 1440);
+        (this.basis / 1440);
       c.x += c.speed * dt * this.motion;
       if (c.x - HALF_WIDTH_IN_SCALES * c.scale > this.width) {
         this.spawn(c, false);
