@@ -1,4 +1,4 @@
-export type ExperimentCategory = "shader" | "physics" | "particles" | "misc" | "3D";
+export type ExperimentCategory = "shader" | "GLSL" | "physics" | "particles" | "misc" | "3D";
 
 export type Experiment = {
   slug: string;
@@ -74,7 +74,45 @@ export const experiments: Experiment[] = [
     date: "2026-12-01",
     thumbnail: "/ascii-sky-thumbnail.png",
   },
-  ];
+  {
+    slug: "sketch-trail",
+    title: "Sketch Trail",
+    description: "Sketch-like trails that follow movement, rendered in GLSL.",
+    category: "GLSL",
+    tech: ["GLSL"],
+    date: "2026-12-03",
+    thumbnail: "/sketch-trail-thumbnail.png",
+  },
+  {
+    slug: "svg-to-3d",
+    title: "SVG to 3D",
+    description: "Convert 2D SVG artwork into extruded 3D geometry.",
+    category: "3D",
+    tech: ["Three.js", "SVG"],
+    date: "2026-12-05",
+    thumbnail:"/svg-to-three-d-thumbnail.png"
+  },
+  {
+    slug: "editorial-project-display",
+    title: "Editorial Project Display",
+    description:
+      "Scroll-driven editorial showcase that travels a horizontal project path.",
+    category: "misc",
+    tech: ["React", "GSAP", "ScrollTrigger"],
+    date: "2026-12-05",
+    thumbnail:"/editorial-thumbnail.png"
+  },
+  {
+    slug: "pixel-divider",
+    title: "Pixel Divider",
+    description:
+      "Scroll-driven pixel wipe that sweeps between two colour fields.",
+    category: "misc",
+    tech: ["React", "Canvas"],
+    date: "2026-12-05",
+    thumbnail: "/pixel-divider-thumbnail.png",
+  },
+];
 
 export function getExperiment(slug: string) {
   return experiments.find((e) => e.slug === slug);

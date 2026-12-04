@@ -43,13 +43,13 @@ export default function AsciiSkyDemo() {
           {/* Collapsible Panel — expands & collapses from bottom-left */}
           <div
             aria-hidden={!isOpen}
-            className={`flex max-h-[calc(100dvh-5.5rem)] w-[min(16rem,calc(100vw-1.5rem))] origin-bottom-left flex-col gap-3 overflow-y-auto rounded-lg border border-white/20 bg-white/10 p-3 pb-11 shadow-2xl backdrop-blur-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-64 sm:gap-4 sm:p-4 sm:pb-12 lg:w-72 ${
+            className={`flex max-h-[75dvh] w-[min(17rem,calc(100vw-1.5rem))] origin-bottom-left flex-col gap-2.5 overflow-y-auto rounded-lg border border-white/20 bg-white/10 p-3 pb-10 shadow-2xl backdrop-blur-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isOpen
                 ? "pointer-events-auto scale-100 opacity-100"
                 : "pointer-events-none scale-[0.15] opacity-0"
             }`}
           >
-            <h2 className="text-white text-lg font-semibold tracking-wide border-b border-white/10 pb-2">
+            <h2 className="text-white text-base font-semibold tracking-wide border-b border-white/10 pb-2">
               Sky Controls
             </h2>
 
